@@ -1,0 +1,3 @@
+{
+    "body": "{\"task\": \"expand\", \"prompt\": \"Solve this logic puzzle: A man looks at a picture...\", \"provider\": \"openai\", \"model\": \"deepseek-reasoner\"}"
+}

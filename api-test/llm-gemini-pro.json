@@ -1,0 +1,7 @@
+{
+    "task": "expand",
+    "prompt": "Describe the future of AI.",
+    "provider": "gemini",
+    "model": "gemini-3-pro-preview",
+    "userId": "1"
+}

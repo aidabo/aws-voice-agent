@@ -1,0 +1,7 @@
+{
+    "task": "expand",
+    "prompt": "Describe a sunset.",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash-image",
+    "userId": "1"
+}

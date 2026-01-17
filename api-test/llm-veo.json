@@ -1,0 +1,7 @@
+{
+    "task": "expand",
+    "prompt": "A cat playing piano.",
+    "provider": "gemini",
+    "model": "veo-3.0-generate-001",
+    "userId": "1"
+}

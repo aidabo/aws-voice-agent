@@ -1,0 +1,3 @@
+{
+    "body": "{\"task\": \"expand\", \"prompt\": \"Write a poem about space\", \"provider\": \"gemini\", \"model\": \"gemini-3-pro-preview\"}"
+}

@@ -1,0 +1,7 @@
+{
+    "task": "expand",
+    "prompt": "Explain the concept of recursion.",
+    "provider": "deepseek",
+    "model": "deepseek-chat",
+    "userId": "1"
+}

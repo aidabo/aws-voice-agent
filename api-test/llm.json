@@ -1,0 +1,7 @@
+{
+    "task": "expand",
+    "prompt": "Tell me a joke about APIs",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "userId": "1"
+}

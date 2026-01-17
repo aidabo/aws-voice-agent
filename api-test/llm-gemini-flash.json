@@ -1,0 +1,7 @@
+{
+    "task": "expand",
+    "prompt": "List 3 programming languages.",
+    "provider": "gemini",
+    "model": "gemini-2.5-flash",
+    "userId": "1"
+}
