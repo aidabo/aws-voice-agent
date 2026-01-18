@@ -139,6 +139,12 @@ fi
 if [ ! -z "$GHOST_ADMIN_API_KEY" ]; then
     COMMON_ENV="$COMMON_ENV,GHOST_ADMIN_API_KEY=$GHOST_ADMIN_API_KEY"
 fi
+if [ ! -z "$CLIENT_API_KEY" ]; then
+    COMMON_ENV="$COMMON_ENV,CLIENT_API_KEY=$CLIENT_API_KEY"
+fi
+if [ ! -z "$GLM_API_KEY" ]; then
+    COMMON_ENV="$COMMON_ENV,GLM_API_KEY=$GLM_API_KEY"
+fi
 
 # Deploy Functions
 create_or_update_lambda "ai-llm" "src/llm.handler" "$COMMON_ENV"

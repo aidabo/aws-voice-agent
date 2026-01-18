@@ -41,6 +41,7 @@ exports.handler = async (event) => {
         if (task === 'headline') systemMsg = "Generate 5 SEO-friendly titles.";
 
         let content = "";
+        let usage = {};
 
         if (provider === "gemini") {
             const ai = getGemini();
@@ -55,38 +56,69 @@ exports.handler = async (event) => {
             const response = await result.response;
             content = response.text();
 
-        } else if (provider === "deepseek") {
-            const { OpenAI } = await import("openai");
-            const client = new OpenAI({
-                apiKey: process.env.DEEPSEEK_API_KEY,
-                baseURL: "https://api.deepseek.com"
-            });
-
-            const completion = await client.chat.completions.create({
-                model: modelName,
-                messages: [
-                    { role: "system", content: systemMsg },
-                    { role: "user", content: `Context: ${context || ''}\n\nTask: ${prompt}` }
-                ]
-            });
-            content = completion.choices[0].message.content;
+            if (response.usageMetadata) {
+                usage = {
+                    inputTokens: response.usageMetadata.promptTokenCount,
+                    outputTokens: response.usageMetadata.candidatesTokenCount,
+                    totalTokens: response.usageMetadata.totalTokenCount
+                };
+            }
 
         } else {
-            // Default to OpenAI
-            const client = await getOpenAI();
-            const completion = await client.chat.completions.create({
+            // OpenAI Compatible Clients
+            let client;
+            let options = {
                 model: modelName,
                 messages: [
                     { role: "system", content: systemMsg },
                     { role: "user", content: `Context: ${context || ''}\n\nTask: ${prompt}` }
                 ]
-            });
+            };
+
+            if (provider === "deepseek") {
+                const { OpenAI } = await import("openai");
+                client = new OpenAI({
+                    apiKey: process.env.DEEPSEEK_API_KEY,
+                    baseURL: "https://api.deepseek.com"
+                });
+            } else if (provider === "qwen") {
+                const { OpenAI } = await import("openai");
+                client = new OpenAI({
+                    apiKey: process.env.QWEN_API_KEY,
+                    baseURL: "https://dashscope-intl.aliyuncs.com/compatible-mode/v1"
+                });
+            } else if (provider === "glm") {
+                const { OpenAI } = await import("openai");
+                client = new OpenAI({
+                    apiKey: process.env.GLM_API_KEY,
+                    baseURL: "https://open.bigmodel.cn/api/paas/v4/"
+                });
+            } else if (provider === "minimax") {
+                const { OpenAI } = await import("openai");
+                client = new OpenAI({
+                    apiKey: process.env.MINIMAX_API_KEY,
+                    baseURL: "https://api.minimax.chat/v1"
+                });
+            } else {
+                // Default to OpenAI
+                client = await getOpenAI();
+            }
+
+            const completion = await client.chat.completions.create(options);
             content = completion.choices[0].message.content;
+
+            if (completion.usage) {
+                usage = {
+                    inputTokens: completion.usage.prompt_tokens,
+                    outputTokens: completion.usage.completion_tokens,
+                    totalTokens: completion.usage.total_tokens
+                };
+            }
         }
 
         return {
             statusCode: 200,
-            body: JSON.stringify({ result: content, provider, model: modelName })
+            body: JSON.stringify({ result: content, provider, model: modelName, usage })
         };
     } catch (e) {
         console.error(e);

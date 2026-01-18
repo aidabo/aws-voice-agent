@@ -1,5 +1,5 @@
 # API Test Summary
-Date: Sat Jan 17 22:30:30 JST 2026
+Date: Sun Jan 18 22:43:52 JST 2026
 API URL: https://api.60-think.com
 
 ## Test: Unauthorized Access
@@ -23,61 +23,9 @@ API URL: https://api.60-think.com
 ```
 **Response**:
 ```json
-{"error":"[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-preview:generateContent: fetch failed"}
+{"message":"Forbidden"}
 ```
-**Duration**: 10945ms
-
-## Test: llm-nano
-**Endpoint**: `/llm`
-**Payload**:
-```json
-{
-    "task": "expand",
-    "prompt": "Describe a sunset.",
-    "provider": "gemini",
-    "model": "gemini-2.5-flash-image",
-    "userId": "1"
-}
-```
-**Response**:
-```json
-{"message":"Service Unavailable"}
-```
-**Duration**: 30232ms
-
-## Test: tts
-**Endpoint**: `/tts`
-**Payload**:
-```json
-{
-    "text": "This is a test of the audio system.",
-    "voice": "Joanna",
-    "userId": "1"
-}
-```
-**Response**:
-```json
-{"error":"[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent: fetch failed"}
-```
-**Duration**: 11683ms
-
-## Test: llm-veo
-**Endpoint**: `/llm`
-**Payload**:
-```json
-{
-    "task": "expand",
-    "prompt": "A cat playing piano.",
-    "provider": "gemini",
-    "model": "veo-3.0-generate-001",
-    "userId": "1"
-}
-```
-**Response**:
-```json
-{"message":"Service Unavailable"}
-```
-**Duration**: 30175ms
+**Duration**: 82ms
 
 ## Test: llm-gemini-flash
 **Endpoint**: `/llm`
@@ -93,27 +41,9 @@ API URL: https://api.60-think.com
 ```
 **Response**:
 ```json
-{"error":"[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/veo-3.0-generate-001:generateContent: fetch failed"}
+{"message":"Forbidden"}
 ```
-**Duration**: 9989ms
-
-## Test: llm
-**Endpoint**: `/llm`
-**Payload**:
-```json
-{
-    "task": "expand",
-    "prompt": "Tell me a joke about APIs",
-    "provider": "gemini",
-    "model": "gemini-2.5-flash",
-    "userId": "1"
-}
-```
-**Response**:
-```json
-{"error":"[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: fetch failed"}
-```
-**Duration**: 10800ms
+**Duration**: 69ms
 
 ## Test: llm-gemini-pro
 **Endpoint**: `/llm`
@@ -129,42 +59,27 @@ API URL: https://api.60-think.com
 ```
 **Response**:
 ```json
-{"error":"[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: fetch failed"}
+{"message":"Forbidden"}
 ```
-**Duration**: 10028ms
+**Duration**: 64ms
 
-## Test: translate
-**Endpoint**: `/translate`
+## Test: llm-glm
+**Endpoint**: `/llm`
 **Payload**:
 ```json
 {
-    "text": "Sixty years of experiences, countless stories. This is your exclusive platform to share life wisdom and relive wonderful legends.",
-    "source": "en",
-    "target": "ja",
+    "task": "expand",
+    "prompt": "What is the capital of China?",
+    "provider": "glm",
+    "model": "GLM-4",
     "userId": "1"
 }
 ```
 **Response**:
 ```json
-{"message":"Service Unavailable"}
+{"message":"Forbidden"}
 ```
-**Duration**: 30277ms
-
-## Test: stt
-**Endpoint**: `/stt/file`
-**Payload**:
-```json
-{
-    "fileUrl": "https://dnicugzydez8x.cloudfront.net/60-think-prd/2025/11/speech_20251105082319224.mp3",
-    "language": "zh-CN",
-    "userId": "1"
-}
-```
-**Response**:
-```json
-{"error":"[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-3-pro-preview:generateContent: fetch failed"}
-```
-**Duration**: 11869ms
+**Duration**: 78ms
 
 ## Test: llm-nano
 **Endpoint**: `/llm`
@@ -180,9 +95,9 @@ API URL: https://api.60-think.com
 ```
 **Response**:
 ```json
-{"error":"[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent: fetch failed"}
+{"message":"Forbidden"}
 ```
-**Duration**: 10163ms
+**Duration**: 66ms
 
 ## Test: llm-veo
 **Endpoint**: `/llm`
@@ -198,25 +113,9 @@ API URL: https://api.60-think.com
 ```
 **Response**:
 ```json
-{"message":"Service Unavailable"}
+{"message":"Forbidden"}
 ```
-**Duration**: 30553ms
-
-## Test: tts
-**Endpoint**: `/tts`
-**Payload**:
-```json
-{
-    "text": "This is a test of the audio system.",
-    "voice": "Joanna",
-    "userId": "1"
-}
-```
-**Response**:
-```json
-{"error":"[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/veo-3.0-generate-001:generateContent: fetch failed"}
-```
-**Duration**: 10160ms
+**Duration**: 59ms
 
 ## Test: llm
 **Endpoint**: `/llm`
@@ -232,28 +131,9 @@ API URL: https://api.60-think.com
 ```
 **Response**:
 ```json
-{"message":"Service Unavailable"}
+{"message":"Forbidden"}
 ```
-**Duration**: 30283ms
-
-## Test: webhook
-**Endpoint**: `/webhook`
-**Payload**:
-```json
-{
-    "post": {
-        "current": {
-            "title": "New Blog Post",
-            "html": "<p>Content with audio need.</p>"
-        }
-    }
-}
-```
-**Response**:
-```json
-{"error":"[GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent: fetch failed"}
-```
-**Duration**: 11589ms
+**Duration**: 60ms
 
 ## Test: translate
 **Endpoint**: `/translate`
@@ -268,31 +148,9 @@ API URL: https://api.60-think.com
 ```
 **Response**:
 ```json
-{"message":"Service Unavailable"}
+{"message":"Forbidden"}
 ```
-**Duration**: 30135ms
-
-## Test: stt
-**Endpoint**: `/stt/file`
-**Payload**:
-```json
-{
-    "fileUrl": "https://dnicugzydez8x.cloudfront.net/60-think-prd/2025/11/speech_20251105082319224.mp3",
-    "language": "zh-CN",
-    "userId": "1"
-}
-```
-**Response**:
-```json
-{"message":"Service Unavailable"}
-```
-**Duration**: 28637ms
-
-**Response**:
-```json
-{"message":"Service Unavailable"}
-```
-**Duration**: 30276ms
+**Duration**: 64ms
 
 ## Test: tts
 **Endpoint**: `/tts`
@@ -306,28 +164,9 @@ API URL: https://api.60-think.com
 ```
 **Response**:
 ```json
-{"message":"Service Unavailable"}
+{"message":"Forbidden"}
 ```
-**Duration**: 30258ms
-
-## Test: webhook
-**Endpoint**: `/webhook`
-**Payload**:
-```json
-{
-    "post": {
-        "current": {
-            "title": "New Blog Post",
-            "html": "<p>Content with audio need.</p>"
-        }
-    }
-}
-```
-**Response**:
-```json
-{"message":"Service Unavailable"}
-```
-**Duration**: 28637ms
+**Duration**: 64ms
 
 ## Test: stt
 **Endpoint**: `/stt/file`
@@ -341,15 +180,9 @@ API URL: https://api.60-think.com
 ```
 **Response**:
 ```json
-{"message":"Service Unavailable"}
+{"message":"Forbidden"}
 ```
-**Duration**: 30501ms
-
-**Response**:
-```json
-{"message":"Service Unavailable"}
-```
-**Duration**: 30316ms
+**Duration**: 69ms
 
 ## Test: webhook
 **Endpoint**: `/webhook`
@@ -366,7 +199,7 @@ API URL: https://api.60-think.com
 ```
 **Response**:
 ```json
-{"message":"Service Unavailable"}
+{"message":"Forbidden"}
 ```
-**Duration**: 30224ms
+**Duration**: 74ms
 

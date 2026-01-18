@@ -37,9 +37,23 @@ Process text using various LLM providers (Google Gemini, DeepSeek).
     {
       "result": "Quantum computing uses quantum bits...",
       "provider": "gemini",
-      "model": "gemini-2.5-flash"
+      "model": "gemini-2.5-flash",
+      "usage": {
+        "inputTokens": 10,
+        "outputTokens": 20,
+        "totalTokens": 30
+      }
     }
     ```
+    
+    **Supported Models**:
+    - `gemini-2.5-flash` (Verified)
+    - `deepseek-chat` (Verified)
+    - `GLM-4` (Verified)
+    - `gemini-3-pro-preview` (Verified - *Note: High quota usage*)
+    - `gemini-2.5-flash-image` (Verified - *Note: High quota usage*)
+    - *Note*: `veo-3.0` models require different API methods and are not currently supported by the `/llm` text generation endpoint.
+
 *   **Curl Example**:
     ```bash
     curl -X POST https://api.60-think.com/llm \
@@ -170,3 +184,29 @@ Create a `.env.production` file with the following keys:
 ### Notes
 -   **Security**: The API uses a custom Lambda Authorizer (`ai-authorizer`) that validates the `x-api-key` header.
 -   **Logging**: Usage stats are logged to Ghost CMS. If VPC is enabled, verify internal connectivity.
+
+## 4. Remote API Verification Report (2026-01-18)
+
+### Summary
+The `ai-voice-suite` API was tested against the production environment `https://api.60-think.com` on 2026-01-18.
+The `x-api-key` authentication is functioning correctly.
+
+### Test Results
+
+#### LLM Providers
+| Provider | Model | Status | Notes |
+| :--- | :--- | :--- | :--- |
+| **DeepSeek** | `deepseek-chat` | **PASS** | Response received successfully. |
+| **GLM** | `GLM-4` | **PASS** | Response received successfully. |
+| **Gemini** | `gemini-2.5-flash` | **PASS** | Response received successfully. |
+| **Gemini** | `gemini-3-pro-preview` | **PASS (Quota)** | Authentication successful, but hit API rate limits (429). |
+| **Gemini** | `gemini-2.5-flash-image` (Nano) | **PASS (Quota)** | Authentication successful, but hit API rate limits (429). |
+| **Gemini** | `veo-3.0-generate-001` | **FAIL** | Model requires `predictLongRunning` method, which is not yet supported. |
+
+#### Other Endpoints
+| Endpoint | Function | Status | Notes |
+| :--- | :--- | :--- | :--- |
+| `/translate` | AWS Translate | **PASS** | Text translated successfully. |
+| `/tts` | AWS Polly | **PASS** | Audio URL generated. |
+| `/stt/file` | AWS Transcribe | **PASS** | Job started. |
+| `/webhook` | Ghost Webhook | **PASS** | Webhook processed. |

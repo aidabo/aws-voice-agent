@@ -1,6 +1,10 @@
 #!/bin/bash
 set -e
 
+if [ -f .env.production ]; then
+    export $(grep -v '^#' .env.production | xargs)
+fi
+
 API_URL=$1
 
 if [ -z "$API_URL" ]; then
@@ -38,7 +42,7 @@ run_test() {
     # Add Authorization header
     response=$(curl -s -X POST "$API_URL$ENDPOINT" \
         -H "Content-Type: application/json" \
-        -H "Authorization: ${GHOST_ADMIN_API_KEY:-test-admin-key-123456}" \
+        -H "x-api-key: ${CLIENT_API_KEY}" \
         -d @api-test/$FILE)
     end_time=$(date +%s%3N)
     duration=$((end_time - start_time))

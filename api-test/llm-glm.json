@@ -1,0 +1,7 @@
+{
+    "task": "expand",
+    "prompt": "What is the capital of China?",
+    "provider": "glm",
+    "model": "GLM-4",
+    "userId": "1"
+}
