@@ -87,7 +87,7 @@ docker tag $REPO_NAME:latest $IMAGE_URI
 docker push $IMAGE_URI
 
 # 4. Create/Update Functions
-TIMEOUT=30
+TIMEOUT=900
 MEMORY=512
 
 create_or_update_lambda() {
